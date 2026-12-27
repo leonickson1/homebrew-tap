@@ -11,7 +11,9 @@ class Swiftlet < Formula
   end
 
   depends_on arch: :arm64
-  depends_on macos: :sonoma
+  # The v0.1.0 binaries link libswiftCompatibilitySpan.dylib, which macOS
+  # ships from macOS 26 on. Lower this once a release bundles the dylib.
+  depends_on macos: :tahoe
 
   def install
     # The binaries load their resource bundles (Metal kernels, tokenizer

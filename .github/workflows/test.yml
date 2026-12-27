@@ -7,7 +7,7 @@ on:
 
 jobs:
   install:
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_ANALYTICS: "1"

@@ -9,6 +9,7 @@ brew install leonickson1/tap/swiftlet
 ```
 
 This installs `swiftlet`, `swiftlet-repack` and `swiftlet-server` from the
-prebuilt release for Apple Silicon (macOS 14 or later). See the
+prebuilt release for Apple Silicon. The v0.1.0 binaries need macOS 26 or
+later; on macOS 14 or 15, build from source for now. See the
 [Swiftlet README](https://github.com/leonickson1/Swiftlet#quick-start-try-it-on-a-mac)
 for downloading a model and running it.
