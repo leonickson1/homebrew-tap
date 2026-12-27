@@ -1,0 +1,38 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tap this checkout
+        run: brew tap leonickson1/tap "$GITHUB_WORKSPACE"
+
+      - name: Install
+        run: brew install leonickson1/tap/swiftlet
+
+      - name: brew test
+        run: brew test leonickson1/tap/swiftlet
+
+      - name: Generate on the CPU with the tiny test model
+        run: |
+          base=https://raw.githubusercontent.com/leonickson1/Swiftlet/v0.1.0/fixtures/tiny-model
+          mkdir tiny-model
+          for f in config.json model.safetensors tokenizer.json tokenizer_config.json; do
+            curl -fsSL -o "tiny-model/$f" "$base/$f"
+          done
+          swiftlet generate tiny-model --prompt "hi" --max-new 4
+
+      - name: Generate on Metal with the tiny test model
+        # Hosted runners have a virtual GPU, so this step is informational.
+        continue-on-error: true
+        run: swiftlet generate tiny-model --gpu --prompt "hi" --max-new 4
