@@ -8,7 +8,13 @@ memory and streaming the experts from the SSD.
 brew install leonickson1/tap/swiftlet
 ```
 
-This installs `swiftlet`, `swiftlet-repack` and `swiftlet-server` from the
+For the Mac chat app, which installs the formula with it:
+
+```bash
+brew install --cask leonickson1/tap/swiftlet-chat
+```
+
+The formula installs `swiftlet`, `swiftlet-repack` and `swiftlet-server` from the
 prebuilt release for Apple Silicon. The v0.1.0 binaries need macOS 26 or
 later; on macOS 14 or 15, build from source for now. See the
 [Swiftlet README](https://github.com/leonickson1/Swiftlet#quick-start-try-it-on-a-mac)

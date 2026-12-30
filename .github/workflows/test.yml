@@ -23,6 +23,18 @@ jobs:
       - name: brew test
         run: brew test leonickson1/tap/swiftlet
 
+      - name: Install the app
+        run: brew install --cask leonickson1/tap/swiftlet-chat
+
+      - name: The app opens without a Gatekeeper prompt
+        run: |
+          test -d "/Applications/Swiftlet Chat.app"
+          if xattr -p com.apple.quarantine "/Applications/Swiftlet Chat.app" 2>/dev/null; then
+            echo "the app is still quarantined" >&2
+            exit 1
+          fi
+          codesign --verify --deep --strict "/Applications/Swiftlet Chat.app"
+
       - name: Generate on the CPU with the tiny test model
         run: |
           base=https://raw.githubusercontent.com/leonickson1/Swiftlet/v0.1.0/fixtures/tiny-model
