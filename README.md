@@ -8,11 +8,16 @@ memory and streaming the experts from the SSD.
 brew install leonickson1/tap/swiftlet
 ```
 
-For the Mac chat app, which installs the formula with it:
+For the Mac chat app, install the formula first, then the app:
 
 ```bash
+brew install leonickson1/tap/swiftlet
 brew install --cask leonickson1/tap/swiftlet-chat
 ```
+
+Homebrew only trusts a tap's formula or cask that you name in full, so the
+cask on its own stops at "Refusing to load formula leonickson1/tap/swiftlet
+from untrusted tap". `brew upgrade` updates both.
 
 The formula installs `swiftlet`, `swiftlet-repack` and `swiftlet-server` from the
 prebuilt release for Apple Silicon. The prebuilt binaries need macOS 26 or
