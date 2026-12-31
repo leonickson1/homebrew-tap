@@ -38,6 +38,8 @@ class Swiftlet < Formula
 
   test do
     assert_match "usage", shell_output("#{bin}/swiftlet --help")
-    assert_match "usage", shell_output("#{bin}/swiftlet-server --help 2>&1", 2)
+    # An explicit --help exits 0 since 0.2.0.
+    assert_match "usage", shell_output("#{bin}/swiftlet-server --help")
+    assert_match version.to_s, shell_output("#{bin}/swiftlet --version")
   end
 end
