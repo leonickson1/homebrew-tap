@@ -1,6 +1,6 @@
 cask "swiftlet-chat" do
   version "0.2.0"
-  sha256 "18bbe8c98f27e6a069899b9515dba30c8bf7d4388526ecd15ee4a7ba573f1ea9"
+  sha256 "15adb70ce306b47e67b44616e4c0ce7703335f1f01abf38e26eb75c246513588"
 
   url "https://github.com/leonickson1/Swiftlet/releases/download/v#{version}/Swiftlet-Chat-#{version}.zip"
   name "Swiftlet Chat"

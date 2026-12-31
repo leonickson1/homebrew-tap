@@ -1,8 +1,8 @@
 class Swiftlet < Formula
   desc "Run large Qwen MoE models on Apple Silicon by streaming experts from SSD"
   homepage "https://github.com/leonickson1/Swiftlet"
-  url "https://github.com/leonickson1/Swiftlet/releases/download/v0.1.0/swiftlet-v0.1.0-macos-arm64.tar.gz"
-  sha256 "bf6d0eae15bc24f284e6d5248101619e575cc528cfbd441fdfe1e0254042b2ee"
+  url "https://github.com/leonickson1/Swiftlet/releases/download/v0.2.0/swiftlet-v0.2.0-macos-arm64.tar.gz"
+  sha256 "a5b7410c1588e3c541433f979ede4e73b144686577d8b2a7f07f13c2a7fbdd4f"
   license "Apache-2.0"
 
   livecheck do
@@ -11,7 +11,7 @@ class Swiftlet < Formula
   end
 
   depends_on arch: :arm64
-  # The v0.1.0 binaries link libswiftCompatibilitySpan.dylib, which macOS
+  # The prebuilt binaries link libswiftCompatibilitySpan.dylib, which macOS
   # ships from macOS 26 on. Lower this once a release bundles the dylib.
   depends_on macos: :tahoe
 

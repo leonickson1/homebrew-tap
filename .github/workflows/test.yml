@@ -37,7 +37,7 @@ jobs:
 
       - name: Generate on the CPU with the tiny test model
         run: |
-          base=https://raw.githubusercontent.com/leonickson1/Swiftlet/v0.1.0/fixtures/tiny-model
+          base=https://raw.githubusercontent.com/leonickson1/Swiftlet/v0.2.0/fixtures/tiny-model
           mkdir tiny-model
           for f in config.json model.safetensors tokenizer.json tokenizer_config.json; do
             curl -fsSL -o "tiny-model/$f" "$base/$f"
